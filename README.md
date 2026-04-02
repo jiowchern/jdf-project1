@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MVP E-Commerce System
+
+A minimal viable product (MVP) e-commerce system with admin backend and customer storefront.
+
+## Tech Stack
+
+- **Frontend/Server**: Next.js (App Router) + React + TypeScript
+- **Database**: PostgreSQL
+- **ORM**: Prisma
+- **Authentication**: JWT (via jose)
+- **Password Hashing**: bcrypt
+- **Styling**: Tailwind CSS
+
+## Prerequisites
+
+- Node.js 22+
+- Docker & Docker Compose (for PostgreSQL)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Environment variables
+
+Copy the example env file and adjust as needed:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `JWT_SECRET` | Secret key for JWT signing |
+| `INITIAL_ADMIN_EMAIL` | Email for the initial super admin |
+| `INITIAL_ADMIN_PASSWORD` | Password for the initial super admin |
+| `APP_ENV` | Environment: `development`, `staging`, `production` |
+| `DEBUG` | Enable debug mode: `true` / `false` |
+
+### 3. Start PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+### 4. Run database migration
+
+```bash
+npx prisma migrate dev
+```
+
+### 5. Seed the initial admin
+
+```bash
+npx prisma db seed
+```
+
+### 6. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Default Accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@example.com | changeme123 |
 
-## Learn More
+Customers can self-register at `/register`.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/
+    api/              # API routes
+      admin/          # Admin-only APIs (login, products, orders)
+      auth/           # Customer auth (register, login, logout, session)
+      orders/         # Customer order APIs
+      products/       # Public product APIs
+    admin/            # Admin UI pages
+    login/            # Customer login page
+    register/         # Customer registration page
+    orders/           # Customer order pages
+    products/         # Product listing & detail pages
+  components/         # Shared UI components
+  lib/                # Utilities (prisma client, auth helpers)
+  generated/          # Prisma generated client
+prisma/
+  schema.prisma       # Database schema
+  seed.mts            # Seed script for initial admin
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Key Features
 
-## Deploy on Vercel
+- **Admin**: Login, manage products (CRUD, publish/unpublish), view all orders
+- **Customer**: Register, login, browse products, place orders, view own orders
+- **Security**: Password hashing (bcrypt), JWT auth, role-based access control, server-side price calculation
+- **Order Logic**: Stock validation, price snapshot, atomic transaction with stock decrement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docker Production Build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+docker build -t mvp-ecommerce .
+docker run -p 3000:3000 --env-file .env mvp-ecommerce
+```
+
+## Deployment Environments
+
+| Environment | APP_ENV | DEBUG | Notes |
+|-------------|---------|-------|-------|
+| Development | development | true | Local dev, can reset DB freely |
+| Staging/QA | staging | false | Test data, mirrors production |
+| Production | production | false | Real data, requires backup |

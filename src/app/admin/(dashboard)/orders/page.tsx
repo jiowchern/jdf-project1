@@ -1,0 +1,108 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type OrderItem = {
+  id: string;
+  productTitleSnapshot: string;
+  quantity: number;
+  subtotal: number;
+};
+
+type Order = {
+  id: string;
+  totalAmount: number;
+  status: string;
+  createdAt: string;
+  user: { email: string; name: string | null };
+  items: OrderItem[];
+};
+
+export default function AdminOrdersPage() {
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/admin/orders")
+      .then((res) => res.json())
+      .then((data) => {
+        setOrders(data);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <div>
+      <h1 className="text-2xl font-bold mb-6">Orders</h1>
+      <div className="bg-white rounded-lg shadow overflow-hidden">
+        <table className="w-full">
+          <thead className="bg-gray-50">
+            <tr>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                Order ID
+              </th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                Customer
+              </th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                Items
+              </th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                Total
+              </th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                Status
+              </th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                Date
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200">
+            {orders.map((order) => (
+              <tr key={order.id}>
+                <td className="px-6 py-4 text-sm font-mono text-gray-900">
+                  #{order.id.slice(-8)}
+                </td>
+                <td className="px-6 py-4 text-sm text-gray-900">
+                  {order.user.email}
+                </td>
+                <td className="px-6 py-4 text-sm text-gray-600">
+                  {order.items.map((i) => `${i.productTitleSnapshot} x${i.quantity}`).join(", ")}
+                </td>
+                <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                  ${order.totalAmount.toFixed(2)}
+                </td>
+                <td className="px-6 py-4">
+                  <span
+                    className={`text-xs px-2 py-1 rounded ${
+                      order.status === "confirmed"
+                        ? "bg-green-100 text-green-800"
+                        : order.status === "cancelled"
+                        ? "bg-red-100 text-red-800"
+                        : "bg-yellow-100 text-yellow-800"
+                    }`}
+                  >
+                    {order.status}
+                  </span>
+                </td>
+                <td className="px-6 py-4 text-sm text-gray-500">
+                  {new Date(order.createdAt).toLocaleDateString()}
+                </td>
+              </tr>
+            ))}
+            {orders.length === 0 && (
+              <tr>
+                <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
+                  No orders yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
