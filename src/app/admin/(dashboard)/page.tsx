@@ -10,6 +10,7 @@ export default async function AdminDashboardPage() {
   const links = [
     { href: "/admin/products", label: t["{TEXT_4}"] ?? "Products", description: t["{TEXT_20}"] ?? "Manage your product catalog" },
     { href: "/admin/orders", label: t["{TEXT_15}"] ?? "Orders", description: t["{TEXT_21}"] ?? "View and manage orders" },
+    { href: "/admin/customers", label: t["{TEXT_70}"] ?? "Customers", description: t["{TEXT_71}"] ?? "Manage customer registrations" },
     { href: "/admin/languages", label: t["{TEXT_16}"] ?? "Languages", description: t["{TEXT_22}"] ?? "Manage supported languages" },
     { href: "/admin/translations", label: t["{TEXT_17}"] ?? "Translations", description: t["{TEXT_23}"] ?? "Edit translation keys and values" },
   ];

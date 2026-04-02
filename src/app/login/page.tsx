@@ -29,7 +29,13 @@ export default function LoginPage() {
       router.refresh();
     } else {
       const data = await res.json();
-      setError(data.error || "Login failed");
+      if (data.code === "PENDING") {
+        setError(t("{TEXT_80}", "Your account is pending admin approval. You will be able to log in once approved."));
+      } else if (data.code === "REJECTED") {
+        setError(t("{TEXT_81}", "Your account registration has been rejected."));
+      } else {
+        setError(data.error || "Login failed");
+      }
     }
     setLoading(false);
   }

@@ -19,6 +19,7 @@ export default function AdminSidebar() {
     { href: "/admin", label: t("{TEXT_14}", "Dashboard") },
     { href: "/admin/products", label: t("{TEXT_4}", "Products") },
     { href: "/admin/orders", label: t("{TEXT_15}", "Orders") },
+    { href: "/admin/customers", label: t("{TEXT_70}", "Customers") },
     { href: "/admin/languages", label: t("{TEXT_16}", "Languages") },
     { href: "/admin/translations", label: t("{TEXT_17}", "Translations") },
   ];

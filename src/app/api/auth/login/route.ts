@@ -20,6 +20,20 @@ export async function POST(request: Request) {
     );
   }
 
+  if (user.status === "pending") {
+    return NextResponse.json(
+      { error: "Your account is pending admin approval.", code: "PENDING" },
+      { status: 403 }
+    );
+  }
+
+  if (user.status === "rejected") {
+    return NextResponse.json(
+      { error: "Your account registration has been rejected.", code: "REJECTED" },
+      { status: 403 }
+    );
+  }
+
   const token = await signToken({
     id: user.id,
     email: user.email,

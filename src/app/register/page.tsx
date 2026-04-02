@@ -13,6 +13,7 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -26,13 +27,29 @@ export default function RegisterPage() {
     });
 
     if (res.ok) {
-      router.push("/products");
-      router.refresh();
+      setSubmitted(true);
     } else {
       const data = await res.json();
       setError(data.error || "Registration failed");
     }
     setLoading(false);
+  }
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="w-full max-w-md bg-white rounded-lg shadow p-8 text-center">
+          <div className="text-yellow-500 text-5xl mb-4">⏳</div>
+          <h1 className="text-2xl font-bold mb-4">{t("{TEXT_82}", "Account pending approval")}</h1>
+          <p className="text-gray-600 mb-6">
+            {t("{TEXT_80}", "Your account is pending admin approval. You will be able to log in once approved.")}
+          </p>
+          <Link href="/login" className="text-blue-600 hover:underline">
+            {t("{TEXT_6}", "Login")}
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (
