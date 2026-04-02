@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function EditProductPage() {
   const router = useRouter();
   const params = useParams();
+  const { t } = useTranslation();
   const id = params.id as string;
 
   const [form, setForm] = useState({
@@ -56,17 +58,17 @@ export default function EditProductPage() {
     setLoading(false);
   }
 
-  if (fetching) return <div>Loading...</div>;
+  if (fetching) return <div>{t("{TEXT_18}", "Loading...")}</div>;
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold mb-6">Edit Product</h1>
+      <h1 className="text-2xl font-bold mb-6">{t("{TEXT_41}", "Edit Product")}</h1>
       <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow p-6 space-y-4">
         {error && (
           <div className="bg-red-50 text-red-600 p-3 rounded text-sm">{error}</div>
         )}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_25}", "Title")} *</label>
           <input
             type="text"
             value={form.title}
@@ -76,7 +78,7 @@ export default function EditProductPage() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_42}", "Description")}</label>
           <textarea
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -86,7 +88,7 @@ export default function EditProductPage() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Price *</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_26}", "Price")} *</label>
             <input
               type="number"
               step="0.01"
@@ -98,7 +100,7 @@ export default function EditProductPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Stock</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_27}", "Stock")}</label>
             <input
               type="number"
               min="0"
@@ -109,7 +111,7 @@ export default function EditProductPage() {
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_43}", "Image URL")}</label>
           <input
             type="url"
             value={form.imageUrl}
@@ -118,14 +120,14 @@ export default function EditProductPage() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_28}", "Status")}</label>
           <select
             value={form.status}
             onChange={(e) => setForm({ ...form, status: e.target.value })}
             className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
+            <option value="draft">{t("{TEXT_44}", "Draft")}</option>
+            <option value="published">{t("{TEXT_45}", "Published")}</option>
           </select>
         </div>
         <div className="flex gap-3">
@@ -134,14 +136,14 @@ export default function EditProductPage() {
             disabled={loading}
             className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
           >
-            {loading ? "Saving..." : "Save Changes"}
+            {loading ? t("{TEXT_47}", "Saving...") : t("{TEXT_46}", "Save Changes")}
           </button>
           <button
             type="button"
             onClick={() => router.back()}
             className="border border-gray-300 px-4 py-2 rounded hover:bg-gray-50"
           >
-            Cancel
+            {t("{TEXT_50}", "Cancel")}
           </button>
         </div>
       </form>

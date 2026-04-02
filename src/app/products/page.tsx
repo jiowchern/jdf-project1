@@ -1,10 +1,14 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { prisma } from "@/lib/prisma";
+import { getLocaleFromCookies, getTranslations } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductsPage() {
+  const locale = await getLocaleFromCookies();
+  const t = await getTranslations(locale);
+
   const products = await prisma.product.findMany({
     where: { status: "published" },
     orderBy: { createdAt: "desc" },
@@ -14,9 +18,9 @@ export default async function ProductsPage() {
     <>
       <Navbar />
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-8">Products</h1>
+        <h1 className="text-3xl font-bold mb-8">{t["{TEXT_4}"] ?? "Products"}</h1>
         {products.length === 0 ? (
-          <p className="text-gray-500">No products available.</p>
+          <p className="text-gray-500">{t["{TEXT_10}"] ?? "No products available."}</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {products.map((product) => (
@@ -36,7 +40,7 @@ export default async function ProductsPage() {
                 )}
                 {!product.imageUrl && (
                   <div className="aspect-square bg-gray-100 flex items-center justify-center text-gray-400">
-                    No Image
+                    {t["{TEXT_11}"] ?? "No Image"}
                   </div>
                 )}
                 <div className="p-4">
@@ -47,7 +51,7 @@ export default async function ProductsPage() {
                     ${product.price.toFixed(2)}
                   </p>
                   {product.stock <= 0 && (
-                    <p className="text-red-500 text-sm mt-1">Out of stock</p>
+                    <p className="text-red-500 text-sm mt-1">{t["{TEXT_12}"] ?? "Out of stock"}</p>
                   )}
                 </div>
               </Link>

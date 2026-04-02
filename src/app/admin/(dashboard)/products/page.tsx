@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 type Product = {
   id: string;
@@ -13,6 +14,7 @@ type Product = {
 };
 
 export default function AdminProductsPage() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,7 +28,7 @@ export default function AdminProductsPage() {
   }, []);
 
   async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to delete this product?")) return;
+    if (!confirm(t("{TEXT_33}", "Are you sure you want to delete this product?"))) return;
     await fetch(`/api/admin/products/${id}`, { method: "DELETE" });
     setProducts(products.filter((p) => p.id !== id));
   }
@@ -47,17 +49,17 @@ export default function AdminProductsPage() {
     }
   }
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <div>{t("{TEXT_18}", "Loading...")}</div>;
 
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Products</h1>
+        <h1 className="text-2xl font-bold">{t("{TEXT_4}", "Products")}</h1>
         <Link
           href="/admin/products/new"
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
         >
-          Add Product
+          {t("{TEXT_24}", "Add Product")}
         </Link>
       </div>
 
@@ -66,19 +68,19 @@ export default function AdminProductsPage() {
           <thead className="bg-gray-50">
             <tr>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Title
+                {t("{TEXT_25}", "Title")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Price
+                {t("{TEXT_26}", "Price")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Stock
+                {t("{TEXT_27}", "Stock")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Status
+                {t("{TEXT_28}", "Status")}
               </th>
               <th className="text-right px-6 py-3 text-sm font-medium text-gray-500">
-                Actions
+                {t("{TEXT_29}", "Actions")}
               </th>
             </tr>
           </thead>
@@ -103,7 +105,7 @@ export default function AdminProductsPage() {
                         : "bg-yellow-100 text-yellow-800"
                     }`}
                   >
-                    {product.status}
+                    {product.status === "published" ? t("{TEXT_45}", "Published") : t("{TEXT_44}", "Draft")}
                   </button>
                 </td>
                 <td className="px-6 py-4 text-right space-x-2">
@@ -111,13 +113,13 @@ export default function AdminProductsPage() {
                     href={`/admin/products/${product.id}/edit`}
                     className="text-blue-600 hover:underline text-sm"
                   >
-                    Edit
+                    {t("{TEXT_30}", "Edit")}
                   </Link>
                   <button
                     onClick={() => handleDelete(product.id)}
                     className="text-red-600 hover:underline text-sm"
                   >
-                    Delete
+                    {t("{TEXT_31}", "Delete")}
                   </button>
                 </td>
               </tr>
@@ -125,7 +127,7 @@ export default function AdminProductsPage() {
             {products.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-6 py-8 text-center text-gray-500">
-                  No products yet.
+                  {t("{TEXT_32}", "No products yet.")}
                 </td>
               </tr>
             )}

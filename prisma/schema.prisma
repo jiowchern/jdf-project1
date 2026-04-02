@@ -83,3 +83,43 @@ model OrderItem {
 
   @@map("order_items")
 }
+
+model Language {
+  id           String        @id @default(cuid())
+  code         String        @unique
+  name         String
+  isDefault    Boolean       @default(false)
+  isActive     Boolean       @default(true)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  translations Translation[]
+
+  @@map("languages")
+}
+
+model TranslationKey {
+  id           String        @id @default(cuid())
+  key          String        @unique
+  description  String?
+  category     String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  translations Translation[]
+
+  @@map("translation_keys")
+}
+
+model Translation {
+  id               String         @id @default(cuid())
+  languageId       String
+  translationKeyId String
+  value            String
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  language         Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)
+  translationKey   TranslationKey @relation(fields: [translationKeyId], references: [id], onDelete: Cascade)
+
+  @@unique([languageId, translationKeyId])
+  @@map("translations")
+}

@@ -35,7 +35,16 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  // Set locale cookie if not present
+  const response = NextResponse.next();
+  if (!request.cookies.get("locale")?.value) {
+    response.cookies.set("locale", "en", {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+    });
+  }
+
+  return response;
 }
 
 export const config = {

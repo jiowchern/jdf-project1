@@ -1,14 +1,37 @@
+import Link from "next/link";
 import { getSession } from "@/lib/auth";
+import { getLocaleFromCookies, getTranslations } from "@/lib/i18n";
 
 export default async function AdminDashboardPage() {
   const session = await getSession();
+  const locale = await getLocaleFromCookies();
+  const t = await getTranslations(locale);
+
+  const links = [
+    { href: "/admin/products", label: t["{TEXT_4}"] ?? "Products", description: t["{TEXT_20}"] ?? "Manage your product catalog" },
+    { href: "/admin/orders", label: t["{TEXT_15}"] ?? "Orders", description: t["{TEXT_21}"] ?? "View and manage orders" },
+    { href: "/admin/languages", label: t["{TEXT_16}"] ?? "Languages", description: t["{TEXT_22}"] ?? "Manage supported languages" },
+    { href: "/admin/translations", label: t["{TEXT_17}"] ?? "Translations", description: t["{TEXT_23}"] ?? "Edit translation keys and values" },
+  ];
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
-      <p className="text-gray-600">
-        Welcome back, {session?.email}
+      <h1 className="text-2xl font-bold mb-4">{t["{TEXT_14}"] ?? "Dashboard"}</h1>
+      <p className="text-gray-600 mb-8">
+        {t["{TEXT_19}"] ?? "Welcome back,"} {session?.email}
       </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow"
+          >
+            <h2 className="text-lg font-semibold text-gray-900 mb-1">{link.label}</h2>
+            <p className="text-sm text-gray-500">{link.description}</p>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

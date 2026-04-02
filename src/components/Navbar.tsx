@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 type User = { id: string; email: string; role: "admin" | "customer" } | null;
 
 export default function Navbar() {
   const router = useRouter();
+  const { t } = useTranslation();
   const [user, setUser] = useState<User>(null);
 
   useEffect(() => {
@@ -29,24 +32,25 @@ export default function Navbar() {
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-6">
             <Link href="/" className="text-xl font-bold text-blue-600">
-              MVP Shop
+              {t("{TEXT_9}", "MVP Shop")}
             </Link>
             <Link
               href="/products"
               className="text-gray-600 hover:text-gray-900"
             >
-              Products
+              {t("{TEXT_4}", "Products")}
             </Link>
             {user && user.role === "customer" && (
               <Link
                 href="/orders"
                 className="text-gray-600 hover:text-gray-900"
               >
-                My Orders
+                {t("{TEXT_5}", "My Orders")}
               </Link>
             )}
           </div>
           <div className="flex items-center gap-4">
+            <LanguageSwitcher />
             {user ? (
               <>
                 <span className="text-sm text-gray-600">{user.email}</span>
@@ -54,7 +58,7 @@ export default function Navbar() {
                   onClick={handleLogout}
                   className="text-sm text-red-600 hover:text-red-800"
                 >
-                  Logout
+                  {t("{TEXT_8}", "Logout")}
                 </button>
               </>
             ) : (
@@ -63,13 +67,13 @@ export default function Navbar() {
                   href="/login"
                   className="text-sm text-gray-600 hover:text-gray-900"
                 >
-                  Login
+                  {t("{TEXT_6}", "Login")}
                 </Link>
                 <Link
                   href="/register"
                   className="bg-blue-600 text-white text-sm px-4 py-2 rounded hover:bg-blue-700"
                 >
-                  Register
+                  {t("{TEXT_7}", "Register")}
                 </Link>
               </>
             )}

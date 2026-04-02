@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +38,7 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md bg-white rounded-lg shadow p-8">
-        <h1 className="text-2xl font-bold text-center mb-6">Create Account</h1>
+        <h1 className="text-2xl font-bold text-center mb-6">{t("{TEXT_57}", "Create Account")}</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
             <div className="bg-red-50 text-red-600 p-3 rounded text-sm">
@@ -45,7 +47,7 @@ export default function RegisterPage() {
           )}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Name
+              {t("{TEXT_58}", "Name")}
             </label>
             <input
               type="text"
@@ -56,7 +58,7 @@ export default function RegisterPage() {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email
+              {t("{TEXT_52}", "Email")}
             </label>
             <input
               type="email"
@@ -68,7 +70,7 @@ export default function RegisterPage() {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Password
+              {t("{TEXT_53}", "Password")}
             </label>
             <input
               type="password"
@@ -84,13 +86,13 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
           >
-            {loading ? "Creating account..." : "Register"}
+            {loading ? t("{TEXT_59}", "Creating account...") : t("{TEXT_7}", "Register")}
           </button>
         </form>
         <p className="text-center text-sm text-gray-600 mt-4">
-          Already have an account?{" "}
+          {t("{TEXT_60}", "Already have an account?")}{" "}
           <Link href="/login" className="text-blue-600 hover:underline">
-            Login
+            {t("{TEXT_6}", "Login")}
           </Link>
         </p>
       </div>

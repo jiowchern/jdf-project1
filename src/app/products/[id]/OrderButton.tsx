@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function OrderButton({
   productId,
@@ -11,6 +12,7 @@ export default function OrderButton({
   inStock: boolean;
 }) {
   const router = useRouter();
+  const { t } = useTranslation();
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -45,7 +47,7 @@ export default function OrderButton({
         </div>
       )}
       <div className="flex items-center gap-4 mb-4">
-        <label className="text-sm font-medium text-gray-700">Quantity:</label>
+        <label className="text-sm font-medium text-gray-700">{t("{TEXT_66}", "Quantity:")}</label>
         <input
           type="number"
           min="1"
@@ -60,10 +62,10 @@ export default function OrderButton({
         className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading
-          ? "Placing order..."
+          ? t("{TEXT_68}", "Placing order...")
           : inStock
-          ? "Buy Now"
-          : "Out of Stock"}
+          ? t("{TEXT_67}", "Buy Now")
+          : t("{TEXT_69}", "Out of Stock")}
       </button>
     </div>
   );

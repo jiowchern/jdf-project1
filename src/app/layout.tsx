@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { getLocaleFromCookies, getTranslations, getActiveLanguages } from "@/lib/i18n";
+import { TranslationProvider } from "@/contexts/TranslationContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,17 +19,29 @@ export const metadata: Metadata = {
   description: "MVP E-Commerce System",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocaleFromCookies();
+  const translations = await getTranslations(locale);
+  const languages = await getActiveLanguages();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TranslationProvider
+          initialLocale={locale}
+          initialTranslations={translations}
+          languages={languages}
+        >
+          {children}
+        </TranslationProvider>
+      </body>
     </html>
   );
 }

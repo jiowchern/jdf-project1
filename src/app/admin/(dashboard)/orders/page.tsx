@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 type OrderItem = {
   id: string;
@@ -19,6 +20,7 @@ type Order = {
 };
 
 export default function AdminOrdersPage() {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -31,32 +33,32 @@ export default function AdminOrdersPage() {
       });
   }, []);
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <div>{t("{TEXT_18}", "Loading...")}</div>;
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Orders</h1>
+      <h1 className="text-2xl font-bold mb-6">{t("{TEXT_15}", "Orders")}</h1>
       <div className="bg-white rounded-lg shadow overflow-hidden">
         <table className="w-full">
           <thead className="bg-gray-50">
             <tr>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Order ID
+                {t("{TEXT_34}", "Order ID")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Customer
+                {t("{TEXT_35}", "Customer")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Items
+                {t("{TEXT_36}", "Items")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Total
+                {t("{TEXT_37}", "Total")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Status
+                {t("{TEXT_28}", "Status")}
               </th>
               <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
-                Date
+                {t("{TEXT_38}", "Date")}
               </th>
             </tr>
           </thead>
@@ -96,7 +98,7 @@ export default function AdminOrdersPage() {
             {orders.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
-                  No orders yet.
+                  {t("{TEXT_39}", "No orders yet.")}
                 </td>
               </tr>
             )}

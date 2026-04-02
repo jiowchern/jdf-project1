@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { prisma } from "@/lib/prisma";
+import { getLocaleFromCookies, getTranslations } from "@/lib/i18n";
 import OrderButton from "./OrderButton";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +13,8 @@ export default async function ProductDetailPage({
 }) {
   const { id } = await params;
   const product = await prisma.product.findUnique({ where: { id } });
+  const locale = await getLocaleFromCookies();
+  const t = await getTranslations(locale);
 
   if (!product || product.status !== "published") {
     notFound();
@@ -32,7 +35,7 @@ export default async function ProductDetailPage({
                 />
               ) : (
                 <div className="w-full h-96 bg-gray-100 flex items-center justify-center text-gray-400">
-                  No Image
+                  {t["{TEXT_11}"] ?? "No Image"}
                 </div>
               )}
             </div>
@@ -48,8 +51,8 @@ export default async function ProductDetailPage({
               </p>
               <p className="text-sm text-gray-500 mb-6">
                 {product.stock > 0
-                  ? `${product.stock} in stock`
-                  : "Out of stock"}
+                  ? `${product.stock} ${t["{TEXT_65}"] ?? "in stock"}`
+                  : t["{TEXT_12}"] ?? "Out of stock"}
               </p>
               <OrderButton
                 productId={product.id}

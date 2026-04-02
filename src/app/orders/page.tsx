@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 type OrderItem = {
   id: string;
@@ -21,6 +22,7 @@ type Order = {
 };
 
 export default function OrdersPage() {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -28,7 +30,7 @@ export default function OrdersPage() {
   useEffect(() => {
     fetch("/api/orders")
       .then((res) => {
-        if (!res.ok) throw new Error("Please login to view orders");
+        if (!res.ok) throw new Error(t("{TEXT_63}", "Please login to view orders"));
         return res.json();
       })
       .then((data) => {
@@ -39,24 +41,24 @@ export default function OrdersPage() {
         setError(e.message);
         setLoading(false);
       });
-  }, []);
+  }, [t]);
 
   return (
     <>
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-8">My Orders</h1>
-        {loading && <p>Loading...</p>}
+        <h1 className="text-3xl font-bold mb-8">{t("{TEXT_5}", "My Orders")}</h1>
+        {loading && <p>{t("{TEXT_18}", "Loading...")}</p>}
         {error && (
           <div className="bg-red-50 text-red-600 p-4 rounded">
             {error}.{" "}
             <Link href="/login" className="underline">
-              Login here
+              {t("{TEXT_62}", "Login here")}
             </Link>
           </div>
         )}
         {!loading && !error && orders.length === 0 && (
-          <p className="text-gray-500">No orders yet.</p>
+          <p className="text-gray-500">{t("{TEXT_61}", "No orders yet.")}</p>
         )}
         <div className="space-y-4">
           {orders.map((order) => (
@@ -74,7 +76,7 @@ export default function OrdersPage() {
                     {new Date(order.createdAt).toLocaleDateString()}
                   </p>
                   <p className="text-sm text-gray-600 mt-2">
-                    {order.items.length} item(s)
+                    {order.items.length} {t("{TEXT_64}", "item(s)")}
                   </p>
                 </div>
                 <div className="text-right">
