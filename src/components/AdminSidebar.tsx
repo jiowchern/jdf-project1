@@ -25,17 +25,17 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-gray-900 text-white min-h-screen p-4 flex flex-col">
-      <h2 className="text-xl font-bold mb-8 px-2">{t("{TEXT_13}", "Admin Panel")}</h2>
+    <aside className="w-64 bg-stone-800 text-stone-100 min-h-screen p-4 flex flex-col">
+      <h2 className="text-xl font-bold mb-8 px-2 text-amber-100">{t("{TEXT_13}", "Admin Panel")}</h2>
       <nav className="flex-1 space-y-1">
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className={`block px-3 py-2 rounded ${
+            className={`block px-3 py-2 rounded transition-colors ${
               pathname === link.href
-                ? "bg-gray-700 text-white"
-                : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                ? "bg-amber-700/30 text-amber-100 font-medium"
+                : "text-stone-300 hover:bg-stone-700 hover:text-stone-100"
             }`}
           >
             {link.label}
@@ -47,7 +47,7 @@ export default function AdminSidebar() {
           <select
             value={locale}
             onChange={(e) => setLocale(e.target.value)}
-            className="w-full text-sm bg-gray-800 text-gray-200 border border-gray-700 rounded px-2 py-1"
+            className="w-full text-sm bg-stone-700 text-stone-200 border border-stone-600 rounded px-2 py-1"
           >
             {languages.map((lang) => (
               <option key={lang.code} value={lang.code}>
@@ -59,7 +59,7 @@ export default function AdminSidebar() {
       )}
       <button
         onClick={handleLogout}
-        className="text-gray-400 hover:text-white text-sm px-3 py-2"
+        className="text-stone-400 hover:text-stone-100 text-sm px-3 py-2 transition-colors"
       >
         {t("{TEXT_8}", "Logout")}
       </button>

@@ -58,24 +58,24 @@ export default function OrdersPage() {
           </div>
         )}
         {!loading && !error && orders.length === 0 && (
-          <p className="text-gray-500">{t("{TEXT_61}", "No orders yet.")}</p>
+          <p className="text-stone-500">{t("{TEXT_61}", "No orders yet.")}</p>
         )}
         <div className="space-y-4">
           {orders.map((order) => (
             <Link
               key={order.id}
               href={`/orders/${order.id}`}
-              className="block bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow"
+              className="block bg-white rounded-xl shadow-sm border border-stone-200 p-6 hover:shadow-md hover:border-amber-200 transition-all"
             >
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-stone-500">
                     Order #{order.id.slice(-8)}
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-stone-500 mt-1">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </p>
-                  <p className="text-sm text-gray-600 mt-2">
+                  <p className="text-sm text-stone-600 mt-2">
                     {order.items.length} {t("{TEXT_64}", "item(s)")}
                   </p>
                 </div>

@@ -47,19 +47,19 @@ export default function OrderButton({
         </div>
       )}
       <div className="flex items-center gap-4 mb-4">
-        <label className="text-sm font-medium text-gray-700">{t("{TEXT_66}", "Quantity:")}</label>
+        <label className="text-sm font-medium text-stone-700">{t("{TEXT_66}", "Quantity:")}</label>
         <input
           type="number"
           min="1"
           value={quantity}
           onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-          className="w-20 border border-gray-300 rounded px-3 py-2"
+          className="w-20 border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
         />
       </div>
       <button
         onClick={handleOrder}
         disabled={!inStock || loading}
-        className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-amber-600 text-white py-3 rounded-lg hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
         {loading
           ? t("{TEXT_68}", "Placing order...")

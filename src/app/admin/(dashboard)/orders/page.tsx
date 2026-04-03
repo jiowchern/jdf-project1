@@ -38,43 +38,43 @@ export default function AdminOrdersPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold mb-6">{t("{TEXT_15}", "Orders")}</h1>
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
         <table className="w-full">
-          <thead className="bg-gray-50">
+          <thead className="bg-stone-50 border-b border-stone-200">
             <tr>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_34}", "Order ID")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_35}", "Customer")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_36}", "Items")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_37}", "Total")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_28}", "Status")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_38}", "Date")}
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-stone-100">
             {orders.map((order) => (
               <tr key={order.id}>
-                <td className="px-6 py-4 text-sm font-mono text-gray-900">
+                <td className="px-6 py-4 text-sm font-mono text-stone-800">
                   #{order.id.slice(-8)}
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-900">
+                <td className="px-6 py-4 text-sm text-stone-800">
                   {order.user.email}
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-600">
+                <td className="px-6 py-4 text-sm text-stone-600">
                   {order.items.map((i) => `${i.productTitleSnapshot} x${i.quantity}`).join(", ")}
                 </td>
-                <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                <td className="px-6 py-4 text-sm font-medium text-stone-800">
                   ${order.totalAmount.toFixed(2)}
                 </td>
                 <td className="px-6 py-4">
@@ -90,14 +90,14 @@ export default function AdminOrdersPage() {
                     {order.status}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-500">
+                <td className="px-6 py-4 text-sm text-stone-500">
                   {new Date(order.createdAt).toLocaleDateString()}
                 </td>
               </tr>
             ))}
             {orders.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
+                <td colSpan={6} className="px-6 py-8 text-center text-stone-400">
                   {t("{TEXT_39}", "No orders yet.")}
                 </td>
               </tr>

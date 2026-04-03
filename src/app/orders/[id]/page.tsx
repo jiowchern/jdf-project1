@@ -61,19 +61,19 @@ export default function OrderDetailPage() {
         <div className="mb-4">
           <Link
             href="/orders"
-            className="text-blue-600 hover:underline text-sm"
+            className="text-amber-700 hover:underline text-sm"
           >
             &larr; Back to orders
           </Link>
         </div>
 
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h1 className="text-2xl font-bold">
+              <h1 className="text-2xl font-bold text-stone-800">
                 Order #{order.id.slice(-8)}
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-stone-500 mt-1">
                 {new Date(order.createdAt).toLocaleString()}
               </p>
             </div>
@@ -92,22 +92,22 @@ export default function OrderDetailPage() {
 
           <table className="w-full mb-6">
             <thead>
-              <tr className="border-b">
-                <th className="text-left py-2 text-sm text-gray-500">
+              <tr className="border-b border-stone-200">
+                <th className="text-left py-2 text-sm font-semibold text-stone-600">
                   Product
                 </th>
-                <th className="text-right py-2 text-sm text-gray-500">
+                <th className="text-right py-2 text-sm font-semibold text-stone-600">
                   Price
                 </th>
-                <th className="text-right py-2 text-sm text-gray-500">Qty</th>
-                <th className="text-right py-2 text-sm text-gray-500">
+                <th className="text-right py-2 text-sm font-semibold text-stone-600">Qty</th>
+                <th className="text-right py-2 text-sm font-semibold text-stone-600">
                   Subtotal
                 </th>
               </tr>
             </thead>
             <tbody>
               {order.items.map((item) => (
-                <tr key={item.id} className="border-b">
+                <tr key={item.id} className="border-b border-stone-100">
                   <td className="py-3">{item.productTitleSnapshot}</td>
                   <td className="py-3 text-right">
                     ${item.unitPriceSnapshot.toFixed(2)}

@@ -65,17 +65,17 @@ export default function AdminCustomersPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold mb-2">{t("{TEXT_70}", "Customers")}</h1>
-      <p className="text-gray-600 mb-6">{t("{TEXT_71}", "Manage customer registrations")}</p>
+      <p className="text-stone-600 mb-6">{t("{TEXT_71}", "Manage customer registrations")}</p>
 
       <div className="flex gap-2 mb-4">
         {STATUS_FILTERS.map((s) => (
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={`px-4 py-2 text-sm rounded ${
+            className={`px-4 py-2 text-sm rounded transition-colors ${
               filter === s
-                ? "bg-blue-600 text-white"
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                ? "bg-amber-600 text-white"
+                : "bg-stone-100 text-stone-700 hover:bg-stone-200"
             }`}
           >
             {filterLabels[s]}
@@ -86,40 +86,40 @@ export default function AdminCustomersPage() {
       {loading ? (
         <div>{t("{TEXT_18}", "Loading...")}</div>
       ) : (
-        <div className="bg-white rounded-lg shadow overflow-hidden">
+        <div className="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-stone-50 border-b border-stone-200">
               <tr>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                   {t("{TEXT_58}", "Name")}
                 </th>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                   {t("{TEXT_52}", "Email")}
                 </th>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                   {t("{TEXT_28}", "Status")}
                 </th>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                   {t("{TEXT_79}", "Registered")}
                 </th>
-                <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+                <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                   {t("{TEXT_40}", "Actions")}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-stone-100">
               {customers.map((customer) => (
                 <tr key={customer.id}>
-                  <td className="px-6 py-4 text-sm text-gray-900">
+                  <td className="px-6 py-4 text-sm text-stone-800">
                     {customer.name || "-"}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-900">
+                  <td className="px-6 py-4 text-sm text-stone-800">
                     {customer.email}
                   </td>
                   <td className="px-6 py-4">
                     {statusBadge(customer.status)}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-500">
+                  <td className="px-6 py-4 text-sm text-stone-500">
                     {new Date(customer.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4">
@@ -160,7 +160,7 @@ export default function AdminCustomersPage() {
               ))}
               {customers.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-gray-500">
+                  <td colSpan={5} className="px-6 py-8 text-center text-stone-400">
                     {t("{TEXT_77}", "No customers found.")}
                   </td>
                 </tr>

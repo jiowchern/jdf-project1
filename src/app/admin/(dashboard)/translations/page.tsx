@@ -159,7 +159,7 @@ export default function AdminTranslationsPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Translations</h1>
+        <h1 className="text-2xl font-bold text-stone-800">Translations</h1>
         <div className="flex gap-2">
           <button
             onClick={() => {
@@ -181,7 +181,7 @@ export default function AdminTranslationsPage() {
             className={`px-4 py-2 rounded text-white ${
               hasDirty
                 ? "bg-green-600 hover:bg-green-700"
-                : "bg-gray-400 cursor-not-allowed"
+                : "bg-stone-400 cursor-not-allowed"
             }`}
           >
             {saving ? "Saving..." : "Save Changes"}
@@ -203,7 +203,7 @@ export default function AdminTranslationsPage() {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="border rounded px-3 py-2 text-sm w-64"
+          className="border border-stone-300 rounded px-3 py-2 text-sm w-64 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
         />
         <select
           value={categoryFilter}
@@ -211,7 +211,7 @@ export default function AdminTranslationsPage() {
             setCategoryFilter(e.target.value);
             setPage(1);
           }}
-          className="border rounded px-3 py-2 text-sm"
+          className="border border-stone-300 rounded px-3 py-2 text-sm"
         >
           <option value="">All Categories</option>
           <option value="common">common</option>
@@ -225,12 +225,12 @@ export default function AdminTranslationsPage() {
 
       {/* Add Key Form */}
       {showAddForm && (
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <h2 className="text-lg font-semibold mb-4">Add Translation Key</h2>
+        <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-stone-800 mb-4">Add Translation Key</h2>
           <form onSubmit={handleAddKey} className="space-y-4">
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-stone-600 mb-1">
                   Key
                 </label>
                 <input
@@ -239,12 +239,12 @@ export default function AdminTranslationsPage() {
                   onChange={(e) =>
                     setNewKey({ ...newKey, key: e.target.value })
                   }
-                  className="w-full border rounded px-3 py-2 font-mono"
+                  className="w-full border border-stone-300 rounded px-3 py-2 font-mono focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-stone-600 mb-1">
                   Description
                 </label>
                 <input
@@ -253,11 +253,11 @@ export default function AdminTranslationsPage() {
                   onChange={(e) =>
                     setNewKey({ ...newKey, description: e.target.value })
                   }
-                  className="w-full border rounded px-3 py-2"
+                  className="w-full border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-stone-600 mb-1">
                   Category
                 </label>
                 <input
@@ -266,7 +266,7 @@ export default function AdminTranslationsPage() {
                   onChange={(e) =>
                     setNewKey({ ...newKey, category: e.target.value })
                   }
-                  className="w-full border rounded px-3 py-2"
+                  className="w-full border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
                   placeholder="e.g. common, home"
                 />
               </div>
@@ -274,7 +274,7 @@ export default function AdminTranslationsPage() {
             <div className="grid grid-cols-3 gap-4">
               {languages.map((lang) => (
                 <div key={lang.id}>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-stone-600 mb-1">
                     {lang.name} ({lang.code})
                   </label>
                   <input
@@ -289,7 +289,7 @@ export default function AdminTranslationsPage() {
                         },
                       })
                     }
-                    className="w-full border rounded px-3 py-2"
+                    className="w-full border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
                   />
                 </div>
               ))}
@@ -304,7 +304,7 @@ export default function AdminTranslationsPage() {
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300"
+                className="bg-stone-200 text-stone-700 px-4 py-2 rounded hover:bg-stone-300"
               >
                 Cancel
               </button>
@@ -314,42 +314,42 @@ export default function AdminTranslationsPage() {
       )}
 
       {/* Translation Grid */}
-      <div className="bg-white rounded-lg shadow overflow-x-auto">
+      <div className="bg-white rounded-xl shadow-sm border border-stone-200 overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-gray-50">
+          <thead className="bg-stone-50 border-b border-stone-200">
             <tr>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap">
+              <th className="text-left px-4 py-3 text-sm font-semibold text-stone-600 whitespace-nowrap">
                 Key
               </th>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap">
+              <th className="text-left px-4 py-3 text-sm font-semibold text-stone-600 whitespace-nowrap">
                 Description
               </th>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap">
+              <th className="text-left px-4 py-3 text-sm font-semibold text-stone-600 whitespace-nowrap">
                 Category
               </th>
               {languages.map((lang) => (
                 <th
                   key={lang.id}
-                  className="text-left px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap"
+                  className="text-left px-4 py-3 text-sm font-semibold text-stone-600 whitespace-nowrap"
                 >
                   {lang.name}
                 </th>
               ))}
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">
+              <th className="text-right px-4 py-3 text-sm font-semibold text-stone-600">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-stone-100">
             {keys.map((row) => (
               <tr key={row.id}>
-                <td className="px-4 py-3 text-sm font-mono text-gray-900 whitespace-nowrap">
+                <td className="px-4 py-3 text-sm font-mono text-stone-800 whitespace-nowrap">
                   {row.key}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-600 max-w-[200px] truncate">
+                <td className="px-4 py-3 text-sm text-stone-600 max-w-[200px] truncate">
                   {row.description || "-"}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-600">
+                <td className="px-4 py-3 text-sm text-stone-600">
                   {row.category || "-"}
                 </td>
                 {languages.map((lang) => (
@@ -359,10 +359,10 @@ export default function AdminTranslationsPage() {
                       onChange={(e) =>
                         handleCellChange(row.id, lang.id, e.target.value)
                       }
-                      className={`w-full border rounded px-2 py-1 text-sm min-w-[180px] resize-y ${
+                      className={`w-full border rounded px-2 py-1 text-sm min-w-[180px] resize-y focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none ${
                         dirty.get(row.id)?.has(lang.id)
-                          ? "border-yellow-400 bg-yellow-50"
-                          : "border-gray-200"
+                          ? "border-amber-400 bg-amber-50"
+                          : "border-stone-200"
                       }`}
                       rows={1}
                     />
@@ -382,7 +382,7 @@ export default function AdminTranslationsPage() {
               <tr>
                 <td
                   colSpan={4 + languages.length}
-                  className="px-6 py-8 text-center text-gray-500"
+                  className="px-6 py-8 text-center text-stone-400"
                 >
                   No translation keys found.
                 </td>
@@ -395,7 +395,7 @@ export default function AdminTranslationsPage() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-between items-center mt-4">
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-stone-600">
             Page {page} of {totalPages} ({total} keys)
           </span>
           <div className="flex gap-2">

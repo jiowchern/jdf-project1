@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold mb-4">{t["{TEXT_14}"] ?? "Dashboard"}</h1>
-      <p className="text-gray-600 mb-8">
+      <p className="text-stone-600 mb-8">
         {t["{TEXT_19}"] ?? "Welcome back,"} {session?.email}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -26,10 +26,10 @@ export default async function AdminDashboardPage() {
           <Link
             key={link.href}
             href={link.href}
-            className="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow"
+            className="bg-white rounded-xl shadow-sm border border-stone-200 p-6 hover:shadow-md hover:border-amber-200 transition-all"
           >
-            <h2 className="text-lg font-semibold text-gray-900 mb-1">{link.label}</h2>
-            <p className="text-sm text-gray-500">{link.description}</p>
+            <h2 className="text-lg font-semibold text-stone-800 mb-1">{link.label}</h2>
+            <p className="text-sm text-stone-500">{link.description}</p>
           </Link>
         ))}
       </div>

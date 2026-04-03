@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(npx prisma:*)",
+      "Bash(npm install:*)",
+      "Bash(npm search:*)",
+      "Bash(npm info:*)",
+      "Bash(npm list:*)",
+      "Bash(npx next:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(git commit:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx tsx -e ':*)",
+      "Bash(npx tsx:*)",
+      "Bash(node --import tsx query-products.mts)",
+      "Bash(curl:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker exec jdf-project1-app-1:*)",
+      "Bash(xargs grep:*)"
+    ]
+  }
+}

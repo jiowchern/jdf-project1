@@ -8,7 +8,7 @@ export default function AdminDashboardLayout({
   return (
     <div className="flex min-h-screen">
       <AdminSidebar />
-      <main className="flex-1 bg-gray-100 p-8">{children}</main>
+      <main className="flex-1 bg-stone-50 p-8">{children}</main>
     </div>
   );
 }

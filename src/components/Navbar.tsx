@@ -27,23 +27,23 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="bg-white border-b border-gray-200">
+    <nav className="bg-white border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-6">
-            <Link href="/" className="text-xl font-bold text-blue-600">
+            <Link href="/" className="text-xl font-bold text-amber-700">
               {t("{TEXT_9}", "MVP Shop")}
             </Link>
             <Link
               href="/products"
-              className="text-gray-600 hover:text-gray-900"
+              className="text-stone-600 hover:text-stone-900 transition-colors"
             >
               {t("{TEXT_4}", "Products")}
             </Link>
             {user && user.role === "customer" && (
               <Link
                 href="/orders"
-                className="text-gray-600 hover:text-gray-900"
+                className="text-stone-600 hover:text-stone-900 transition-colors"
               >
                 {t("{TEXT_5}", "My Orders")}
               </Link>
@@ -53,10 +53,10 @@ export default function Navbar() {
             <LanguageSwitcher />
             {user ? (
               <>
-                <span className="text-sm text-gray-600">{user.email}</span>
+                <span className="text-sm text-stone-600">{user.email}</span>
                 <button
                   onClick={handleLogout}
-                  className="text-sm text-red-600 hover:text-red-800"
+                  className="text-sm text-red-600 hover:text-red-800 transition-colors"
                 >
                   {t("{TEXT_8}", "Logout")}
                 </button>
@@ -65,13 +65,13 @@ export default function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="text-sm text-gray-600 hover:text-gray-900"
+                  className="text-sm text-stone-600 hover:text-stone-900 transition-colors"
                 >
                   {t("{TEXT_6}", "Login")}
                 </Link>
                 <Link
                   href="/register"
-                  className="bg-blue-600 text-white text-sm px-4 py-2 rounded hover:bg-blue-700"
+                  className="bg-amber-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors"
                 >
                   {t("{TEXT_7}", "Register")}
                 </Link>

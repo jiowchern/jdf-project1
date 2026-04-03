@@ -13,7 +13,21 @@ export async function POST(request: Request) {
   }
 
   const admin = await prisma.admin.findUnique({ where: { email } });
-  if (!admin || !(await comparePassword(password, admin.password))) {
+  if (!admin) {
+    return NextResponse.json(
+      { error: "Invalid credentials" },
+      { status: 401 }
+    );
+  }
+
+  if (!admin.password) {
+    return NextResponse.json(
+      { error: "This account uses Google sign-in. Please use the Google button to log in.", code: "OAUTH_ONLY" },
+      { status: 400 }
+    );
+  }
+
+  if (!(await comparePassword(password, admin.password))) {
     return NextResponse.json(
       { error: "Invalid credentials" },
       { status: 401 }

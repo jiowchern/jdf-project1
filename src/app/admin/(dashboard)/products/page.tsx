@@ -63,37 +63,37 @@ export default function AdminProductsPage() {
         </Link>
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
         <table className="w-full">
-          <thead className="bg-gray-50">
+          <thead className="bg-stone-50 border-b border-stone-200">
             <tr>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_25}", "Title")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_26}", "Price")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_27}", "Stock")}
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_28}", "Status")}
               </th>
-              <th className="text-right px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-right px-6 py-3 text-sm font-semibold text-stone-600">
                 {t("{TEXT_29}", "Actions")}
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-stone-100">
             {products.map((product) => (
               <tr key={product.id}>
-                <td className="px-6 py-4 text-sm text-gray-900">
+                <td className="px-6 py-4 text-sm text-stone-800">
                   {product.title}
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-900">
+                <td className="px-6 py-4 text-sm text-stone-800">
                   ${product.price.toFixed(2)}
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-900">
+                <td className="px-6 py-4 text-sm text-stone-800">
                   {product.stock}
                 </td>
                 <td className="px-6 py-4">
@@ -126,7 +126,7 @@ export default function AdminProductsPage() {
             ))}
             {products.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-6 py-8 text-center text-gray-500">
+                <td colSpan={5} className="px-6 py-8 text-center text-stone-400">
                   {t("{TEXT_32}", "No products yet.")}
                 </td>
               </tr>

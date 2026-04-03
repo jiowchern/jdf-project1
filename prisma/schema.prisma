@@ -8,12 +8,13 @@ datasource db {
 }
 
 model Admin {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
+  id        String    @id @default(cuid())
+  email     String    @unique
+  password  String?
   name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  accounts  Account[]
 
   @@map("admins")
 }
@@ -21,12 +22,13 @@ model Admin {
 model User {
   id        String     @id @default(cuid())
   email     String     @unique
-  password  String
+  password  String?
   name      String?
   status    UserStatus @default(pending)
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
   orders    Order[]
+  accounts  Account[]
 
   @@map("users")
 }
@@ -129,4 +131,21 @@ model Translation {
 
   @@unique([languageId, translationKeyId])
   @@map("translations")
+}
+
+model Account {
+  id                String   @id @default(cuid())
+  provider          String
+  providerAccountId String
+  userId            String?
+  adminId           String?
+  accessToken       String?
+  refreshToken      String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  admin             Admin?   @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
 }

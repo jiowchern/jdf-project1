@@ -11,7 +11,7 @@ export default function LanguageSwitcher() {
     <select
       value={locale}
       onChange={(e) => setLocale(e.target.value)}
-      className="text-sm border border-gray-300 rounded px-2 py-1 bg-white text-gray-700"
+      className="text-sm border border-stone-300 rounded px-2 py-1 bg-white text-stone-700"
     >
       {languages.map((lang) => (
         <option key={lang.code} value={lang.code}>

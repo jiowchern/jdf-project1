@@ -127,8 +127,8 @@ export default function AdminLanguagesPage() {
       </div>
 
       {showForm && (
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <h2 className="text-lg font-semibold mb-4">
+        <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-stone-800 mb-4">
             {editingId ? "Edit Language" : "Add Language"}
           </h2>
           {error && (
@@ -138,7 +138,7 @@ export default function AdminLanguagesPage() {
           )}
           <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-stone-600 mb-1">
                 Code
               </label>
               <input
@@ -146,13 +146,13 @@ export default function AdminLanguagesPage() {
                 value={form.code}
                 onChange={(e) => setForm({ ...form, code: e.target.value })}
                 placeholder="e.g. ja, ko, fr"
-                className="w-full border rounded px-3 py-2"
+                className="w-full border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
                 required
                 disabled={!!editingId}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-stone-600 mb-1">
                 Name
               </label>
               <input
@@ -160,12 +160,12 @@ export default function AdminLanguagesPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. 日本語"
-                className="w-full border rounded px-3 py-2"
+                className="w-full border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-stone-600 mb-1">
                 Sort Order
               </label>
               <input
@@ -174,7 +174,7 @@ export default function AdminLanguagesPage() {
                 onChange={(e) =>
                   setForm({ ...form, sortOrder: parseInt(e.target.value) || 0 })
                 }
-                className="w-full border rounded px-3 py-2"
+                className="w-full border border-stone-300 rounded px-3 py-2 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-none"
               />
             </div>
             <div className="flex items-end gap-4">
@@ -186,7 +186,7 @@ export default function AdminLanguagesPage() {
                     setForm({ ...form, isActive: e.target.checked })
                   }
                 />
-                <span className="text-sm text-gray-700">Active</span>
+                <span className="text-sm text-stone-600">Active</span>
               </label>
             </div>
             <div className="col-span-2 flex gap-2">
@@ -199,7 +199,7 @@ export default function AdminLanguagesPage() {
               <button
                 type="button"
                 onClick={resetForm}
-                className="bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300"
+                className="bg-stone-200 text-stone-700 px-4 py-2 rounded hover:bg-stone-300"
               >
                 Cancel
               </button>
@@ -208,37 +208,37 @@ export default function AdminLanguagesPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
         <table className="w-full">
-          <thead className="bg-gray-50">
+          <thead className="bg-stone-50 border-b border-stone-200">
             <tr>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 Code
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 Name
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 Default
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 Active
               </th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-left px-6 py-3 text-sm font-semibold text-stone-600">
                 Sort Order
               </th>
-              <th className="text-right px-6 py-3 text-sm font-medium text-gray-500">
+              <th className="text-right px-6 py-3 text-sm font-semibold text-stone-600">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-stone-100">
             {languages.map((lang) => (
               <tr key={lang.id}>
-                <td className="px-6 py-4 text-sm text-gray-900 font-mono">
+                <td className="px-6 py-4 text-sm text-stone-800 font-mono">
                   {lang.code}
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-900">{lang.name}</td>
+                <td className="px-6 py-4 text-sm text-stone-800">{lang.name}</td>
                 <td className="px-6 py-4">
                   {lang.isDefault ? (
                     <span className="text-xs px-2 py-1 rounded bg-blue-100 text-blue-800">
@@ -247,7 +247,7 @@ export default function AdminLanguagesPage() {
                   ) : (
                     <button
                       onClick={() => setAsDefault(lang)}
-                      className="text-xs text-gray-500 hover:text-blue-600"
+                      className="text-xs text-stone-500 hover:text-amber-600"
                     >
                       Set default
                     </button>
@@ -259,13 +259,13 @@ export default function AdminLanguagesPage() {
                     className={`text-xs px-2 py-1 rounded ${
                       lang.isActive
                         ? "bg-green-100 text-green-800"
-                        : "bg-gray-100 text-gray-600"
+                        : "bg-stone-100 text-stone-600"
                     }`}
                   >
                     {lang.isActive ? "Active" : "Inactive"}
                   </button>
                 </td>
-                <td className="px-6 py-4 text-sm text-gray-900">
+                <td className="px-6 py-4 text-sm text-stone-800">
                   {lang.sortOrder}
                 </td>
                 <td className="px-6 py-4 text-right space-x-2">
@@ -290,7 +290,7 @@ export default function AdminLanguagesPage() {
               <tr>
                 <td
                   colSpan={6}
-                  className="px-6 py-8 text-center text-gray-500"
+                  className="px-6 py-8 text-center text-stone-400"
                 >
                   No languages configured.
                 </td>
