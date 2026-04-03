@@ -28,9 +28,12 @@ services:
       INITIAL_ADMIN_PASSWORD: "changeme123"
       APP_ENV: "development"
       DEBUG: "true"
+    volumes:
+      - uploads:/app/public/uploads
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   pgdata:
+  uploads:

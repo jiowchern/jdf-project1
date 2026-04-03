@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function NewProductPage() {
   const router = useRouter();
   const { t } = useTranslation();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -15,18 +16,53 @@ export default function NewProductPage() {
     imageUrl: "",
     status: "draft",
   });
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string>("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  }
+
+  function handleRemoveImage() {
+    setImageFile(null);
+    setImagePreview("");
+    setForm({ ...form, imageUrl: "" });
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
 
+    let imageUrl = form.imageUrl;
+
+    if (imageFile) {
+      const formData = new FormData();
+      formData.append("file", imageFile);
+      const uploadRes = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+      if (!uploadRes.ok) {
+        const data = await uploadRes.json();
+        setError(data.error || "Failed to upload image");
+        setLoading(false);
+        return;
+      }
+      const uploadData = await uploadRes.json();
+      imageUrl = uploadData.url;
+    }
+
     const res = await fetch("/api/admin/products", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify({ ...form, imageUrl }),
     });
 
     if (res.ok) {
@@ -89,13 +125,27 @@ export default function NewProductPage() {
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_43}", "Image URL")}</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_43}", "Product Image")}</label>
+          {imagePreview ? (
+            <div className="mb-2">
+              <img src={imagePreview} alt="Preview" className="w-40 h-40 object-cover rounded border border-gray-200" />
+              <button
+                type="button"
+                onClick={handleRemoveImage}
+                className="mt-1 text-sm text-red-600 hover:text-red-800"
+              >
+                {t("{TEXT_REMOVE_IMAGE}", "Remove image")}
+              </button>
+            </div>
+          ) : null}
           <input
-            type="url"
-            value={form.imageUrl}
-            onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-            className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={handleFileChange}
+            className="w-full border border-gray-300 rounded px-3 py-2 text-sm file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700 file:cursor-pointer"
           />
+          <p className="text-xs text-gray-500 mt-1">{t("{TEXT_IMAGE_HINT}", "JPEG, PNG, WebP, GIF. Max 5MB.")}</p>
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">{t("{TEXT_28}", "Status")}</label>
