@@ -1,6 +1,5 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
-import bcrypt from "bcrypt";
 
 async function main() {
   const { PrismaClient } = await import("../src/generated/prisma/client.ts");
@@ -9,11 +8,10 @@ async function main() {
   const prisma = new PrismaClient({ adapter });
 
   const email = process.env.INITIAL_ADMIN_EMAIL;
-  const password = process.env.INITIAL_ADMIN_PASSWORD;
 
-  if (!email || !password) {
+  if (!email) {
     console.error(
-      "INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD must be set in environment variables."
+      "INITIAL_ADMIN_EMAIL must be set in environment variables."
     );
     process.exit(1);
   }
@@ -22,12 +20,9 @@ async function main() {
   if (existingAdmin) {
     console.log("Admin already exists, skipping admin seed.");
   } else {
-    const hashedPassword = await bcrypt.hash(password, 10);
-
     await prisma.admin.create({
       data: {
         email,
-        password: hashedPassword,
         name: "Super Admin",
       },
     });

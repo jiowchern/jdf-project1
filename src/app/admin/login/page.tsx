@@ -1,16 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const { t } = useTranslation();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -22,79 +18,17 @@ export default function AdminLoginPage() {
     }
   }, [searchParams, t]);
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-
-    if (res.ok) {
-      router.push("/admin");
-      router.refresh();
-    } else {
-      const data = await res.json();
-      setError(data.error || "Login failed");
-    }
-    setLoading(false);
-  }
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-stone-900">
       <div className="w-full max-w-md bg-stone-800 rounded-xl shadow-lg p-8">
         <h1 className="text-2xl font-bold text-center mb-6 text-amber-100">
           {t("{TEXT_51}", "Admin Login")}
         </h1>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error && (
-            <div className="bg-red-900/50 text-red-300 p-3 rounded text-sm">
-              {error}
-            </div>
-          )}
-          <div>
-            <label className="block text-sm font-medium text-stone-300 mb-1">
-              {t("{TEXT_52}", "Email")}
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full border border-stone-600 bg-stone-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
+        {error && (
+          <div className="bg-red-900/50 text-red-300 p-3 rounded text-sm mb-6">
+            {error}
           </div>
-          <div>
-            <label className="block text-sm font-medium text-stone-300 mb-1">
-              {t("{TEXT_53}", "Password")}
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full border border-stone-600 bg-stone-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 disabled:opacity-50 transition-colors"
-          >
-            {loading ? t("{TEXT_54}", "Logging in...") : t("{TEXT_6}", "Login")}
-          </button>
-        </form>
-        <div className="relative my-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-stone-600" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="bg-stone-800 px-2 text-stone-400">{t("{TEXT_92}", "Or continue with")}</span>
-          </div>
-        </div>
+        )}
         <a
           href="/api/auth/oauth/google?role=admin"
           className="w-full flex items-center justify-center gap-2 border border-stone-600 rounded-lg px-3 py-2 text-stone-300 hover:bg-stone-700 transition-colors"
