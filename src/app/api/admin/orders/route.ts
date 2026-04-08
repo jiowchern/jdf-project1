@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 
 export async function GET() {
   try {
-    await requireAdmin();
-  } catch {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    await requirePermission("manage_orders");
+  } catch (e) {
+    const status = (e as Error).message === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
   const orders = await prisma.order.findMany({

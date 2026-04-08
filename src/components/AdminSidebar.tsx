@@ -1,13 +1,27 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useTranslation } from "@/contexts/TranslationContext";
+
+type AdminSession = {
+  adminRole?: string;
+  permissions?: string[];
+};
 
 export default function AdminSidebar() {
   const router = useRouter();
   const pathname = usePathname();
   const { locale, setLocale, languages, t } = useTranslation();
+  const [session, setSession] = useState<AdminSession | null>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/me")
+      .then((res) => res.json())
+      .then((data) => setSession(data))
+      .catch(() => {});
+  }, []);
 
   async function handleLogout() {
     await fetch("/api/admin/logout", { method: "POST" });
@@ -15,14 +29,25 @@ export default function AdminSidebar() {
     router.refresh();
   }
 
-  const links = [
-    { href: "/admin", label: t("{TEXT_14}", "Dashboard") },
-    { href: "/admin/products", label: t("{TEXT_4}", "Products") },
-    { href: "/admin/orders", label: t("{TEXT_15}", "Orders") },
-    { href: "/admin/customers", label: t("{TEXT_70}", "Customers") },
-    { href: "/admin/languages", label: t("{TEXT_16}", "Languages") },
-    { href: "/admin/translations", label: t("{TEXT_17}", "Translations") },
+  function hasPermission(perm: string): boolean {
+    if (!session) return false;
+    if (session.adminRole === "super_admin" || !session.adminRole) return true;
+    return session.permissions?.includes(perm) ?? false;
+  }
+
+  const allLinks = [
+    { href: "/admin", label: t("{TEXT_14}", "Dashboard"), permission: null },
+    { href: "/admin/products", label: t("{TEXT_4}", "Products"), permission: "manage_products" },
+    { href: "/admin/orders", label: t("{TEXT_15}", "Orders"), permission: "manage_orders" },
+    { href: "/admin/customers", label: t("{TEXT_70}", "Customers"), permission: "approve_customers" },
+    { href: "/admin/languages", label: t("{TEXT_16}", "Languages"), permission: "manage_languages" },
+    { href: "/admin/translations", label: t("{TEXT_17}", "Translations"), permission: "manage_translations" },
+    { href: "/admin/admins", label: t("{TEXT_96}", "Admins"), permission: "manage_admins" },
   ];
+
+  const links = allLinks.filter(
+    (link) => link.permission === null || hasPermission(link.permission)
+  );
 
   return (
     <aside className="w-64 bg-stone-800 text-stone-100 min-h-screen p-4 flex flex-col">

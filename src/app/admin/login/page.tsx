@@ -1,12 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function AdminLoginPage() {
   const { t } = useTranslation();
+  const router = useRouter();
   const [error, setError] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -17,6 +21,34 @@ export default function AdminLoginPage() {
       setError(t("{TEXT_91}", "OAuth login failed. Please try again."));
     }
   }, [searchParams, t]);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || "Login failed");
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-stone-900">
@@ -29,6 +61,52 @@ export default function AdminLoginPage() {
             {error}
           </div>
         )}
+
+        <form onSubmit={handleSubmit} className="space-y-4 mb-6">
+          <div>
+            <label className="block text-sm font-medium text-stone-300 mb-1">
+              {t("{TEXT_52}", "Email")}
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full px-3 py-2 bg-stone-700 border border-stone-600 rounded-lg text-stone-100 placeholder-stone-400 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-stone-300 mb-1">
+              {t("{TEXT_53}", "Password")}
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full px-3 py-2 bg-stone-700 border border-stone-600 rounded-lg text-stone-100 placeholder-stone-400 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition-colors disabled:opacity-50"
+          >
+            {loading
+              ? t("{TEXT_54}", "Logging in...")
+              : t("{TEXT_6}", "Login")}
+          </button>
+        </form>
+
+        <div className="relative mb-6">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-stone-600" />
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="bg-stone-800 px-2 text-stone-400">or</span>
+          </div>
+        </div>
+
         <a
           href="/api/auth/oauth/google?role=admin"
           className="w-full flex items-center justify-center gap-2 border border-stone-600 rounded-lg px-3 py-2 text-stone-300 hover:bg-stone-700 transition-colors"

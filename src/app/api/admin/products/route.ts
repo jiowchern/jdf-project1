@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 
 export async function GET() {
   try {
-    await requireAdmin();
-  } catch {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    await requirePermission("manage_products");
+  } catch (e) {
+    const status = (e as Error).message === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
   const products = await prisma.product.findMany({
@@ -17,9 +18,10 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    await requireAdmin();
-  } catch {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    await requirePermission("manage_products");
+  } catch (e) {
+    const status = (e as Error).message === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
   const { title, description, price, stock, imageUrl, status } =

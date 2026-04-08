@@ -24,6 +24,16 @@ async function main() {
       data: {
         email,
         name: "Super Admin",
+        role: "super_admin",
+        permissions: [
+          "manage_products",
+          "manage_orders",
+          "approve_customers",
+          "manage_languages",
+          "manage_translations",
+          "manage_admins",
+        ],
+        isActive: true,
       },
     });
 

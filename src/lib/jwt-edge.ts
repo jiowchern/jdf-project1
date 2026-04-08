@@ -8,6 +8,8 @@ export type TokenPayload = {
   id: string;
   email: string;
   role: "admin" | "customer";
+  adminRole?: "super_admin" | "admin";
+  permissions?: string[];
 };
 
 export async function verifyTokenEdge(

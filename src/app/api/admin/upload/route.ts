@@ -2,15 +2,16 @@ import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    await requireAdmin();
-  } catch {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    await requirePermission("manage_products");
+  } catch (e) {
+    const status = (e as Error).message === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
   const formData = await request.formData();

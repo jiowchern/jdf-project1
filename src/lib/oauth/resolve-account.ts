@@ -39,12 +39,17 @@ export async function resolveOAuthAccount(
       };
     }
     if (role === "admin" && existingAccount.admin) {
+      if (!existingAccount.admin.isActive) {
+        return { action: "denied", reason: "Account is disabled." };
+      }
       return {
         action: "login",
         payload: {
           id: existingAccount.admin.id,
           email: existingAccount.admin.email,
           role: "admin",
+          adminRole: existingAccount.admin.role,
+          permissions: existingAccount.admin.permissions as string[],
         },
       };
     }
@@ -122,6 +127,10 @@ async function resolveAdmin(
     return { action: "denied", reason: "No admin account found for this email. Admins cannot self-register via OAuth." };
   }
 
+  if (!existingAdmin.isActive) {
+    return { action: "denied", reason: "Account is disabled." };
+  }
+
   // Link OAuth account to existing admin
   await prisma.account.create({
     data: {
@@ -135,6 +144,12 @@ async function resolveAdmin(
 
   return {
     action: "login",
-    payload: { id: existingAdmin.id, email: existingAdmin.email, role: "admin" },
+    payload: {
+      id: existingAdmin.id,
+      email: existingAdmin.email,
+      role: "admin",
+      adminRole: existingAdmin.role,
+      permissions: existingAdmin.permissions as string[],
+    },
   };
 }

@@ -7,13 +7,24 @@ export default async function AdminDashboardPage() {
   const locale = await getLocaleFromCookies();
   const t = await getTranslations(locale);
 
-  const links = [
-    { href: "/admin/products", label: t["{TEXT_4}"] ?? "Products", description: t["{TEXT_20}"] ?? "Manage your product catalog" },
-    { href: "/admin/orders", label: t["{TEXT_15}"] ?? "Orders", description: t["{TEXT_21}"] ?? "View and manage orders" },
-    { href: "/admin/customers", label: t["{TEXT_70}"] ?? "Customers", description: t["{TEXT_71}"] ?? "Manage customer registrations" },
-    { href: "/admin/languages", label: t["{TEXT_16}"] ?? "Languages", description: t["{TEXT_22}"] ?? "Manage supported languages" },
-    { href: "/admin/translations", label: t["{TEXT_17}"] ?? "Translations", description: t["{TEXT_23}"] ?? "Edit translation keys and values" },
+  const isSuperAdmin = session?.adminRole === "super_admin" || !session?.adminRole;
+  const perms = session?.permissions as string[] | undefined ?? [];
+
+  function hasPermission(perm: string) {
+    if (isSuperAdmin) return true;
+    return perms.includes(perm);
+  }
+
+  const allLinks = [
+    { href: "/admin/products", label: t["{TEXT_4}"] ?? "Products", description: t["{TEXT_20}"] ?? "Manage your product catalog", permission: "manage_products" },
+    { href: "/admin/orders", label: t["{TEXT_15}"] ?? "Orders", description: t["{TEXT_21}"] ?? "View and manage orders", permission: "manage_orders" },
+    { href: "/admin/customers", label: t["{TEXT_70}"] ?? "Customers", description: t["{TEXT_71}"] ?? "Manage customer registrations", permission: "approve_customers" },
+    { href: "/admin/languages", label: t["{TEXT_16}"] ?? "Languages", description: t["{TEXT_22}"] ?? "Manage supported languages", permission: "manage_languages" },
+    { href: "/admin/translations", label: t["{TEXT_17}"] ?? "Translations", description: t["{TEXT_23}"] ?? "Edit translation keys and values", permission: "manage_translations" },
+    { href: "/admin/admins", label: t["{TEXT_96}"] ?? "Admins", description: t["{TEXT_97}"] ?? "Manage administrator accounts", permission: "manage_admins" },
   ];
+
+  const links = allLinks.filter((link) => hasPermission(link.permission));
 
   return (
     <div>

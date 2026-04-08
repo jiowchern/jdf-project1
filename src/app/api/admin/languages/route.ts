@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    await requirePermission("manage_languages");
+  } catch (e) {
+    const status = (e as Error).message === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
   const languages = await prisma.language.findMany({
@@ -16,9 +18,11 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    await requirePermission("manage_languages");
+  } catch (e) {
+    const status = (e as Error).message === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: (e as Error).message }, { status });
   }
 
   const body = await request.json();
