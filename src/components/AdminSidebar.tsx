@@ -43,6 +43,7 @@ export default function AdminSidebar() {
     { href: "/admin/languages", label: t("{TEXT_16}", "Languages"), permission: "manage_languages" },
     { href: "/admin/translations", label: t("{TEXT_17}", "Translations"), permission: "manage_translations" },
     { href: "/admin/admins", label: t("{TEXT_96}", "Admins"), permission: "manage_admins" },
+    { href: "/admin/reports/user-spending", label: t("{TEXT_120}", "User Spending Report"), permission: "view_reports" },
   ];
 
   const links = allLinks.filter(

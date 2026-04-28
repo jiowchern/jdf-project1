@@ -11,6 +11,7 @@ const ALL_PERMISSIONS = [
   { key: "manage_languages", label: "Languages" },
   { key: "manage_translations", label: "Translations" },
   { key: "manage_admins", label: "Admins" },
+  { key: "view_reports", label: "Reports" },
 ];
 
 type AdminUser = {
